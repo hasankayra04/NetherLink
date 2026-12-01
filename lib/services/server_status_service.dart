@@ -38,8 +38,7 @@ class ServerStatusService {
     int port, {
     bool isJava = false,
   }) async {
-    final edition = isJava ? 'java' : 'bedrock';
-    final key = '$edition:$address:$port';
+    final key = '$address:$port';
     final now = DateTime.now();
 
     final cached = _cache[key];
