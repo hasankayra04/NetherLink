@@ -38,7 +38,8 @@ class ServerStatusService {
     int port, {
     bool isJava = false,
   }) async {
-    final key = '$address:$port';
+    final edition = isJava ? 'java' : 'bedrock';
+    final key = '$edition:$address:$port';
     final now = DateTime.now();
 
     final cached = _cache[key];
@@ -72,7 +73,9 @@ class ServerStatusService {
     try {
       final uri = Uri.parse(
         '${AppConstants.apiBase}/api/servers/status',
-      ).replace(queryParameters: {'host': address});
+      ).replace(
+        queryParameters: {'host': address, 'port': port.toString()},
+      );
       final response = await http.get(uri).timeout(_timeout);
       if (response.statusCode != 200) return ServerStatus.offline;
 
