@@ -1,8 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../design/design.dart';
 import '../l10n/app_localizations.dart';
@@ -10,6 +9,7 @@ import '../services/auth_service.dart';
 import '../services/server_directory_service.dart';
 import '../widgets/components/app_toast.dart';
 import '../util/directory_server.dart';
+import '../util/safe_url.dart';
 
 class DesktopServerListScreen extends StatefulWidget {
   final void Function(DirectoryServer server) onPlay;
@@ -511,6 +511,8 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
           ? Icon(Icons.dns_rounded, size: size * 0.5, color: DsColor.textFaint)
           : Image.network(
               url,
+              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                  .round(),
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => Icon(
                 Icons.dns_rounded,
@@ -538,11 +540,15 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
         if (server.bannerUrl != null && server.bannerUrl!.isNotEmpty)
           ClipRRect(
             borderRadius: DsRadius.cardR,
-            child: Image.network(
-              server.bannerUrl!,
-              width: double.infinity,
-              fit: BoxFit.fitWidth,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            child: AspectRatio(
+              aspectRatio: 468 / 60,
+              child: Image.network(
+                server.bannerUrl!,
+                cacheWidth: 1200,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.none,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
         const SizedBox(height: DsSpace.lg),
@@ -642,10 +648,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     icon: Icons.forum_rounded,
                     tone: DsButtonTone.quiet,
                     expand: true,
-                    onPressed: () => launchUrl(
-                      Uri.parse(server.discordUrl!),
-                      mode: LaunchMode.externalApplication,
-                    ),
+                    onPressed: () => openSafeWebUrl(server.discordUrl),
                   ),
                 ),
               if (server.discordUrl != null && server.websiteUrl != null)
@@ -657,10 +660,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     icon: Icons.language_rounded,
                     tone: DsButtonTone.quiet,
                     expand: true,
-                    onPressed: () => launchUrl(
-                      Uri.parse(server.websiteUrl!),
-                      mode: LaunchMode.externalApplication,
-                    ),
+                    onPressed: () => openSafeWebUrl(server.websiteUrl),
                   ),
                 ),
             ],

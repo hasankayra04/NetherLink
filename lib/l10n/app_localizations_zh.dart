@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statusLabel => '状态';
-
-  @override
-  String get seeAll => '查看全部';
 
   @override
   String get sectionHelp => '帮助';
@@ -888,9 +886,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverDescriptionExampleHint => '与好友一起玩的生存服务器';
 
   @override
-  String get editionLabel => '版本类型';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1398,18 +1393,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => '最近动态';
-
-  @override
-  String get activityPackSubmitted => '提交了资源包';
-
-  @override
-  String get activityPackApproved => '资源包已通过';
-
-  @override
-  String get activityPackRejected => '资源包未通过';
-
-  @override
   String get timeJustNow => '刚刚';
 
   @override
@@ -1425,11 +1408,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count天前';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count个月前';
   }
 
   @override
@@ -1453,12 +1431,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => '资源包已通过';
-
-  @override
-  String get notifPackRejected => '资源包未通过';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor向你发送了好友请求';
   }
@@ -1470,12 +1442,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => '收到评论';
-
-  @override
-  String get notifPrefPackApproved => '资源包通过';
-
-  @override
-  String get notifPrefPackRejected => '资源包被拒';
 
   @override
   String get notifPrefFriendRequest => '好友请求';
@@ -1932,4 +1898,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commentsFailed => '发布失败，请重试。';
+
+  @override
+  String get rpRegisterFirst => '请先完成账户设置，然后再上传资源包。';
+
+  @override
+  String get friendInviteDialogTitle => '好友邀请';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username 邀请你成为好友。接受邀请并立即成为好友吗？';
+  }
+
+  @override
+  String get friendInviteAccept => '接受';
+
+  @override
+  String get rpPackTooLarge => '此资源包过大。资源包最大为 256 MB（解压后 1 GB）。';
 }

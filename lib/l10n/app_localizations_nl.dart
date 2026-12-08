@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get statusLabel => 'Status';
-
-  @override
-  String get seeAll => 'Alles tonen';
 
   @override
   String get sectionHelp => 'Help';
@@ -925,9 +923,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Survival server met vrienden';
 
   @override
-  String get editionLabel => 'Editie';
-
-  @override
   String get nameLabel => 'Naam';
 
   @override
@@ -1469,18 +1464,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Recente activiteit';
-
-  @override
-  String get activityPackSubmitted => 'Pack ingediend';
-
-  @override
-  String get activityPackApproved => 'Pack goedgekeurd';
-
-  @override
-  String get activityPackRejected => 'Pack niet goedgekeurd';
-
-  @override
   String get timeJustNow => 'zojuist';
 
   @override
@@ -1496,11 +1479,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '${count}d geleden';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '${count}ma geleden';
   }
 
   @override
@@ -1525,12 +1503,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack goedgekeurd';
-
-  @override
-  String get notifPackRejected => 'Pack niet goedgekeurd';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor stuurde je een vriendschapsverzoek';
   }
@@ -1542,12 +1514,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Reactie ontvangen';
-
-  @override
-  String get notifPrefPackApproved => 'Pack goedgekeurd';
-
-  @override
-  String get notifPrefPackRejected => 'Pack afgewezen';
 
   @override
   String get notifPrefFriendRequest => 'Vriendschapsverzoek';
@@ -2018,4 +1984,23 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Dat lukte niet. Probeer het opnieuw.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Rond eerst je account af, upload daarna je pack.';
+
+  @override
+  String get friendInviteDialogTitle => 'Vriendschapsuitnodiging';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username heeft je uitgenodigd om vrienden te worden. Uitnodiging accepteren en nu vrienden worden?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Accepteren';
+
+  @override
+  String get rpPackTooLarge =>
+      'Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).';
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get statusLabel => 'স্ট্যাটাস';
-
-  @override
-  String get seeAll => 'সব দেখুন';
 
   @override
   String get sectionHelp => 'সহায়তা';
@@ -918,9 +916,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get serverDescriptionExampleHint => 'বন্ধুদের সাথে সারভাইভাল সার্ভার';
 
   @override
-  String get editionLabel => 'সংস্করণ';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1461,18 +1456,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'সাম্প্রতিক কার্যক্রম';
-
-  @override
-  String get activityPackSubmitted => 'প্যাক জমা দেওয়া হয়েছে';
-
-  @override
-  String get activityPackApproved => 'প্যাক অনুমোদিত';
-
-  @override
-  String get activityPackRejected => 'প্যাক অনুমোদিত হয়নি';
-
-  @override
   String get timeJustNow => 'এইমাত্র';
 
   @override
@@ -1488,11 +1471,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count দিন আগে';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count মাস আগে';
   }
 
   @override
@@ -1517,12 +1495,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'প্যাক অনুমোদিত';
-
-  @override
-  String get notifPackRejected => 'প্যাক অনুমোদিত হয়নি';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor আপনাকে বন্ধুত্বের অনুরোধ পাঠিয়েছে';
   }
@@ -1534,12 +1506,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'মন্তব্য প্রাপ্ত';
-
-  @override
-  String get notifPrefPackApproved => 'প্যাক অনুমোদিত';
-
-  @override
-  String get notifPrefPackRejected => 'প্যাক প্রত্যাখ্যাত';
 
   @override
   String get notifPrefFriendRequest => 'বন্ধুত্বের অনুরোধ';
@@ -2007,4 +1973,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get commentsFailed => 'পোস্ট করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get rpRegisterFirst =>
+      'আগে তোমার অ্যাকাউন্ট সেটআপ শেষ করো, তারপর প্যাক আপলোড করো।';
+
+  @override
+  String get friendInviteDialogTitle => 'বন্ধুত্বের আমন্ত্রণ';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username আপনাকে বন্ধু হওয়ার আমন্ত্রণ জানিয়েছে। আমন্ত্রণ গ্রহণ করে এখনই বন্ধু হবেন?';
+  }
+
+  @override
+  String get friendInviteAccept => 'গ্রহণ করুন';
+
+  @override
+  String get rpPackTooLarge =>
+      'এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।';
 }

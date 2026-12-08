@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statusLabel => 'Durum';
-
-  @override
-  String get seeAll => 'Tümünü gör';
 
   @override
   String get sectionHelp => 'Yardım';
@@ -908,9 +906,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Arkadaşlarla hayatta kalma sunucusu';
 
   @override
-  String get editionLabel => 'Sürüm';
-
-  @override
   String get nameLabel => 'Ad';
 
   @override
@@ -1450,18 +1445,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Son etkinlik';
-
-  @override
-  String get activityPackSubmitted => 'Paket gönderildi';
-
-  @override
-  String get activityPackApproved => 'Paket onaylandı';
-
-  @override
-  String get activityPackRejected => 'Paket onaylanmadı';
-
-  @override
   String get timeJustNow => 'şimdi';
 
   @override
@@ -1477,11 +1460,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count gün önce';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count ay önce';
   }
 
   @override
@@ -1506,12 +1484,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Paket onaylandı';
-
-  @override
-  String get notifPackRejected => 'Paket onaylanmadı';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor size arkadaşlık isteği gönderdi';
   }
@@ -1523,12 +1495,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Yorum alındı';
-
-  @override
-  String get notifPrefPackApproved => 'Paket onaylandı';
-
-  @override
-  String get notifPrefPackRejected => 'Paket reddedildi';
 
   @override
   String get notifPrefFriendRequest => 'Arkadaşlık isteği';
@@ -1999,4 +1965,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Gönderilemedi. Tekrar dene.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Önce hesabını kurmayı bitir, sonra paketini yükle.';
+
+  @override
+  String get friendInviteDialogTitle => 'Arkadaşlık daveti';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username seni arkadaş olmaya davet etti. Daveti kabul edip şimdi arkadaş olmak ister misin?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Kabul et';
+
+  @override
+  String get rpPackTooLarge =>
+      'Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.';
 }

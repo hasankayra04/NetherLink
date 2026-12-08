@@ -1,10 +1,29 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
-enum PackFormat { bedrock, java, invalid }
+enum PackFormat { bedrock, java, invalid, tooLarge }
+
+const int maxPackFileBytes = 256 * 1024 * 1024;
+
+const int maxPackUncompressedBytes = 1024 * 1024 * 1024;
+
+const int maxPackEntries = 50000;
+
+bool packArchiveTooLarge(Archive archive) {
+  if (archive.length > maxPackEntries) return true;
+  var total = 0;
+  for (final f in archive) {
+    if (!f.isFile) continue;
+    total += f.size;
+    if (total > maxPackUncompressedBytes) return true;
+  }
+  return false;
+}
 
 class PackInspection {
   final PackFormat format;
@@ -39,11 +58,17 @@ String packRootPrefix(Archive archive) {
 }
 
 PackInspection inspectPackBytes(List<int> bytes) {
+  if (bytes.length > maxPackFileBytes) {
+    return const PackInspection(format: PackFormat.tooLarge);
+  }
   Archive archive;
   try {
     archive = ZipDecoder().decodeBytes(bytes);
   } catch (_) {
     return const PackInspection(format: PackFormat.invalid);
+  }
+  if (packArchiveTooLarge(archive)) {
+    return const PackInspection(format: PackFormat.tooLarge);
   }
 
   final prefix = packRootPrefix(archive);
@@ -100,17 +125,39 @@ Future<({List<PlatformFile> files, bool rejected})> pickPackFiles({
 }) async {
   final bool useAny = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-  final bool needsData = kIsWeb || Platform.isAndroid;
+  final type = useAny ? FileType.any : FileType.custom;
+  final extensions = useAny ? null : ['mcpack', 'zip'];
+  final picked = allowMultiple
+      ? await FilePicker.pickFiles(type: type, allowedExtensions: extensions)
+      : [?await FilePicker.pickFile(type: type, allowedExtensions: extensions)];
 
-  final result = await FilePicker.platform.pickFiles(
-    type: useAny ? FileType.any : FileType.custom,
-    allowedExtensions: useAny ? null : ['mcpack', 'zip'],
-    allowMultiple: allowMultiple,
-    withData: needsData,
-  );
+  final files = picked.where((f) => isPackFileName(f.name)).toList();
+  return (files: files, rejected: files.length < picked.length);
+}
 
-  if (result == null) return (files: <PlatformFile>[], rejected: false);
+Future<({Uint8List? bytes, bool tooLarge})> readStreamBounded(
+  Stream<List<int>> stream, {
+  int maxBytes = maxPackFileBytes,
+}) async {
+  final builder = BytesBuilder(copy: false);
+  var total = 0;
+  await for (final chunk in stream) {
+    total += chunk.length;
+    if (total > maxBytes) {
+      return (bytes: null, tooLarge: true);
+    }
+    builder.add(chunk);
+  }
+  return (bytes: builder.takeBytes(), tooLarge: false);
+}
 
-  final files = result.files.where((f) => isPackFileName(f.name)).toList();
-  return (files: files, rejected: files.length < result.files.length);
+Future<({Uint8List? bytes, bool tooLarge})> readPackBytesBounded(
+  PlatformFile file, {
+  int maxBytes = maxPackFileBytes,
+}) async {
+  final size = file.lengthSync() ?? await file.length();
+  if (size != null && size > maxBytes) {
+    return (bytes: null, tooLarge: true);
+  }
+  return readStreamBounded(file.readAsByteStream(), maxBytes: maxBytes);
 }

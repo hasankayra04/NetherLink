@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -44,6 +44,7 @@ class ProfileScreenState extends State<ProfileScreen>
   StreamSubscription<AuthUser?>? _authSubscription;
   StreamSubscription<({String uid, bool online})>? _presenceSub;
   bool _checking = false;
+  bool _recheck = false;
 
   _AuthState _authState = _AuthState.loading;
   bool _wasNotLoggedIn = false;
@@ -105,29 +106,44 @@ class ProfileScreenState extends State<ProfileScreen>
     });
   }
 
-  Future<void> _checkAuth() async {
-    if (_checking) return;
-    _checking = true;
+  void recheckAuth() {
+    UserService.invalidateMe();
+    _checkAuth();
+  }
 
+  bool get isNotRegistered => _authState == _AuthState.notRegistered;
+
+  Future<void> _checkAuth() async {
+    if (_checking) {
+      _recheck = true;
+      return;
+    }
+    _checking = true;
+    _recheck = false;
+    try {
+      await _runCheckAuth();
+    } finally {
+      _checking = false;
+    }
+    if (_recheck && mounted) unawaited(_checkAuth());
+  }
+
+  Future<void> _runCheckAuth() async {
     final user = AuthService.currentUser;
     if (user == null) {
       if (mounted) {
         _wasNotLoggedIn = true;
         setState(() => _authState = _AuthState.notLoggedIn);
       }
-      _checking = false;
       return;
     }
 
     final init = await UserService.getSocialInit();
-    if (!mounted) {
-      _checking = false;
-      return;
-    }
+    if (!mounted) return;
 
     if (init == null || init.user == null) {
+      _wasNotLoggedIn = true;
       setState(() => _authState = _AuthState.notRegistered);
-      _checking = false;
       return;
     }
 
@@ -142,7 +158,6 @@ class ProfileScreenState extends State<ProfileScreen>
       _loadingFriends = false;
       _loadingRequests = false;
     });
-    _checking = false;
     _syncAdminTab();
     if (justLoggedIn) widget.onLoggedIn?.call();
   }
@@ -517,6 +532,14 @@ class ProfileScreenState extends State<ProfileScreen>
     try {
       await AuthService.currentUser?.delete();
     } catch (_) {
+      if (mounted) {
+        AppToast.show(
+          context,
+          message: l.couldNotDeleteAccount,
+          icon: Icons.error_outline_rounded,
+          color: AppTheme.error,
+        );
+      }
       await AuthService.signOut();
     }
   }

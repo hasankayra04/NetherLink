@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -92,8 +92,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -101,9 +100,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -143,12 +140,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get statusLabel;
-
-  /// No description provided for @seeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get seeAll;
 
   /// No description provided for @sectionHelp.
   ///
@@ -1788,12 +1779,6 @@ abstract class AppLocalizations {
   /// **'Survival server with friends'**
   String get serverDescriptionExampleHint;
 
-  /// Label for the edition toggle in manage servers form
-  ///
-  /// In en, this message translates to:
-  /// **'Edition'**
-  String get editionLabel;
-
   /// Generic Name field label
   ///
   /// In en, this message translates to:
@@ -2760,30 +2745,6 @@ abstract class AppLocalizations {
   /// **'{count}d ago'**
   String daysAgo(int count);
 
-  /// Section header for the recent activity feed in the profile tab
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Activity'**
-  String get sectionRecentActivity;
-
-  /// Activity feed row: user submitted a resource pack
-  ///
-  /// In en, this message translates to:
-  /// **'Submitted pack'**
-  String get activityPackSubmitted;
-
-  /// Activity feed row: pack was approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get activityPackApproved;
-
-  /// Activity feed row: pack was not approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack not approved'**
-  String get activityPackRejected;
-
   /// Relative timestamp: less than a minute ago
   ///
   /// In en, this message translates to:
@@ -2807,12 +2768,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}d ago'**
   String timeDaysAgo(int count);
-
-  /// Relative timestamp: X months ago
-  ///
-  /// In en, this message translates to:
-  /// **'{count}mo ago'**
-  String timeMonthsAgo(int count);
 
   /// Section header for the notifications feed in the bell tab
   ///
@@ -2850,18 +2805,6 @@ abstract class AppLocalizations {
   /// **'{actor} left a comment'**
   String notifCommentReceived(String actor);
 
-  /// Notification title: a submitted pack was approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get notifPackApproved;
-
-  /// Notification title: a submitted pack was rejected
-  ///
-  /// In en, this message translates to:
-  /// **'Pack not approved'**
-  String get notifPackRejected;
-
   /// Notification title: someone sent a friend request
   ///
   /// In en, this message translates to:
@@ -2879,18 +2822,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment received'**
   String get notifPrefCommentReceived;
-
-  /// Notification preference toggle label: pack approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get notifPrefPackApproved;
-
-  /// Notification preference toggle label: pack rejected
-  ///
-  /// In en, this message translates to:
-  /// **'Pack rejected'**
-  String get notifPrefPackRejected;
 
   /// Notification preference toggle label: friend request
   ///
@@ -3743,6 +3674,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t post that. Try again.'**
   String get commentsFailed;
+
+  /// No description provided for @rpRegisterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up your account first, then upload your pack.'**
+  String get rpRegisterFirst;
+
+  /// Title of the dialog shown before an invite link adds a friend
+  ///
+  /// In en, this message translates to:
+  /// **'Friend invite'**
+  String get friendInviteDialogTitle;
+
+  /// Body of the dialog shown before an invite link adds a friend
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} invited you to be friends. Accept the invite and become friends now?'**
+  String friendInviteDialogBody(Object username);
+
+  /// Button that accepts a friend invite link
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendInviteAccept;
+
+  /// Shown when a picked resource pack exceeds the size limits
+  ///
+  /// In en, this message translates to:
+  /// **'This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).'**
+  String get rpPackTooLarge;
 }
 
 class _AppLocalizationsDelegate

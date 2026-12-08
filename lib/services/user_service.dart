@@ -21,6 +21,13 @@ class UserService {
   static const String _base = AppConstants.apiBase;
   static const Duration _timeout = Duration(seconds: 8);
 
+  static String encodePathSegment(String value) {
+    if (value.isEmpty || value == '.' || value == '..') {
+      throw ArgumentError.value(value, 'value', 'not a valid path segment');
+    }
+    return Uri.encodeComponent(value);
+  }
+
   static bool _isAdmin = false;
   static bool get isAdmin => _isAdmin;
 
@@ -34,6 +41,7 @@ class UserService {
       _cachedMe?.username ?? _cachedSocial?.user?.username;
   static DateTime? _cachedMeAt;
   static Future<UserModel?>? _meInFlight;
+  static int _epoch = 0;
 
   static const _meCacheTtl = Duration(seconds: 30);
 
@@ -57,6 +65,7 @@ class UserService {
   }
 
   static Future<UserModel?> _fetchMe() async {
+    final epoch = _epoch;
     try {
       final res = await http
           .get(
@@ -69,6 +78,7 @@ class UserService {
         _isAdmin = body['isAdmin'] as bool? ?? false;
         _moderation = ModerationStatus.fromJson(body['moderation']);
         final user = UserModel.fromJson(body['user'] as Map<String, dynamic>);
+        if (epoch != _epoch) return user;
         _cachedMe = user;
         _cachedMeAt = DateTime.now();
         return user;
@@ -80,6 +90,9 @@ class UserService {
   }
 
   static void invalidateMe() {
+    _epoch++;
+    _meInFlight = null;
+    _socialInFlight = null;
     _cachedMe = null;
     _cachedMeAt = null;
     _cachedSocial = null;
@@ -124,6 +137,7 @@ class UserService {
           .timeout(_timeout);
       final body = jsonDecode(res.body) as Map<String, dynamic>;
       if (res.statusCode == 201) {
+        invalidateMe();
         return (
           user: UserModel.fromJson(body['user'] as Map<String, dynamic>),
           error: null,
@@ -477,10 +491,13 @@ class UserService {
   static Future<void> warmSocialInit() async {
     try {
       await getSocialInit();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[UserService] warmSocialInit failed: $e');
+    }
   }
 
   static Future<SocialInit?> _fetchSocialInit() async {
+    final epoch = _epoch;
     try {
       final res = await http
           .get(
@@ -488,7 +505,7 @@ class UserService {
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
-      if (res.statusCode == 200) {
+      if (res.statusCode == 200 && epoch == _epoch) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         _isAdmin = body['isAdmin'] as bool? ?? false;
         FeedbackService.unreadTickets.value =
@@ -603,7 +620,9 @@ class UserService {
     try {
       final res = await http
           .post(
-            Uri.parse('$_base/api/users/me/friends/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
             body: invite == null ? null : jsonEncode({'invite': invite}),
           )
@@ -623,7 +642,9 @@ class UserService {
     try {
       final res = await http
           .patch(
-            Uri.parse('$_base/api/users/me/friends/$username/accept'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}/accept',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -638,7 +659,9 @@ class UserService {
     try {
       final res = await http
           .delete(
-            Uri.parse('$_base/api/users/me/friends/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -653,7 +676,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/$username/profile'),
+            Uri.parse(
+              '$_base/api/users/${encodePathSegment(username)}/profile',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -673,7 +698,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/me/friendship/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friendship/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -700,7 +727,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/$username/profile'),
+            Uri.parse(
+              '$_base/api/users/${encodePathSegment(username)}/profile',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -767,7 +796,9 @@ class UserService {
     try {
       final res = await http
           .post(
-            Uri.parse('$_base/api/users/me/block/$username'),
+            Uri.parse(
+              '$_base/api/users/me/block/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -778,31 +809,36 @@ class UserService {
     }
   }
 
-  static Future<void> registerFcmToken(String token) async {
+  static Future<bool> registerPushFid(
+    String fid, {
+    String? replacesToken,
+  }) async {
     try {
-      await http
+      final res = await http
           .post(
             Uri.parse('$_base/api/users/me/fcm-token'),
             headers: await ApiClientBase.headers(),
-            body: jsonEncode({'token': token}),
+            body: jsonEncode({'fid': fid, 'replacesToken': ?replacesToken}),
           )
           .timeout(_timeout);
+      return res.statusCode == 200;
     } catch (e) {
-      debugPrint('[UserService.registerFcmToken] $e');
+      debugPrint('[UserService.registerPushFid] $e');
+      return false;
     }
   }
 
-  static Future<void> unregisterFcmToken(String token) async {
+  static Future<void> unregisterPushFid(String fid) async {
     try {
       await http
           .delete(
             Uri.parse('$_base/api/users/me/fcm-token'),
             headers: await ApiClientBase.headers(),
-            body: jsonEncode({'token': token}),
+            body: jsonEncode({'fid': fid}),
           )
           .timeout(_timeout);
     } catch (e) {
-      debugPrint('[UserService.unregisterFcmToken] $e');
+      debugPrint('[UserService.unregisterPushFid] $e');
     }
   }
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statusLabel => 'ステータス';
-
-  @override
-  String get seeAll => 'すべて表示';
 
   @override
   String get sectionHelp => 'ヘルプ';
@@ -892,9 +890,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get serverDescriptionExampleHint => 'フレンドと遊ぶサバイバルサーバー';
 
   @override
-  String get editionLabel => 'エディション';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1409,18 +1404,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => '最近のアクティビティ';
-
-  @override
-  String get activityPackSubmitted => 'パックを送信';
-
-  @override
-  String get activityPackApproved => 'パックが承認されました';
-
-  @override
-  String get activityPackRejected => 'パックが承認されませんでした';
-
-  @override
   String get timeJustNow => '今';
 
   @override
@@ -1436,11 +1419,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count日前';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$countか月前';
   }
 
   @override
@@ -1464,12 +1442,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'パックが承認されました';
-
-  @override
-  String get notifPackRejected => 'パックが承認されませんでした';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actorからフレンド申請が届きました';
   }
@@ -1481,12 +1453,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'コメント受信';
-
-  @override
-  String get notifPrefPackApproved => 'パック承認';
-
-  @override
-  String get notifPrefPackRejected => 'パック拒否';
 
   @override
   String get notifPrefFriendRequest => 'フレンド申請';
@@ -1945,4 +1911,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commentsFailed => '投稿できませんでした。もう一度お試しください。';
+
+  @override
+  String get rpRegisterFirst => '先にアカウントの設定を完了してから、パックをアップロードしてください。';
+
+  @override
+  String get friendInviteDialogTitle => 'フレンド招待';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username さんからフレンド招待が届いています。招待を承認して今すぐフレンドになりますか？';
+  }
+
+  @override
+  String get friendInviteAccept => '承認する';
+
+  @override
+  String get rpPackTooLarge => 'このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。';
 }

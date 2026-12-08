@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statusLabel => 'الحالة';
-
-  @override
-  String get seeAll => 'عرض الكل';
 
   @override
   String get sectionHelp => 'مساعدة';
@@ -915,9 +913,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get serverDescriptionExampleHint => 'خادم بقاء مع الأصدقاء';
 
   @override
-  String get editionLabel => 'الإصدار';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1451,18 +1446,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'النشاط الأخير';
-
-  @override
-  String get activityPackSubmitted => 'تم إرسال الحزمة';
-
-  @override
-  String get activityPackApproved => 'تمت الموافقة على الحزمة';
-
-  @override
-  String get activityPackRejected => 'لم تتم الموافقة على الحزمة';
-
-  @override
   String get timeJustNow => 'الآن';
 
   @override
@@ -1478,11 +1461,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'منذ $count أيام';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'منذ $count أشهر';
   }
 
   @override
@@ -1507,12 +1485,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'تمت الموافقة على الحزمة';
-
-  @override
-  String get notifPackRejected => 'لم تتم الموافقة على الحزمة';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor أرسل لك طلب صداقة';
   }
@@ -1524,12 +1496,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'تعليق مستلم';
-
-  @override
-  String get notifPrefPackApproved => 'حزمة موافق عليها';
-
-  @override
-  String get notifPrefPackRejected => 'حزمة مرفوضة';
 
   @override
   String get notifPrefFriendRequest => 'طلب صداقة';
@@ -1993,4 +1959,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'تعذّر النشر. حاول مرة أخرى.';
+
+  @override
+  String get rpRegisterFirst => 'أكمل إعداد حسابك أولاً، ثم ارفع الحزمة.';
+
+  @override
+  String get friendInviteDialogTitle => 'دعوة صداقة';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return 'دعاك @$username لتصبحا صديقين. هل تقبل الدعوة وتصبحان صديقين الآن؟';
+  }
+
+  @override
+  String get friendInviteAccept => 'قبول';
+
+  @override
+  String get rpPackTooLarge =>
+      'هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).';
 }

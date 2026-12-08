@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart';
@@ -67,6 +67,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (result.user != null) {
       await PushNotificationService.onUserSignedIn();
       unawaited(UserService.sendVerificationEmail());
+      if (!mounted) return;
       widget.onRegistered();
       return;
     }

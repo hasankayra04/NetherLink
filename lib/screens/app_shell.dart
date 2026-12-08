@@ -1,7 +1,7 @@
 import '../services/social_badge.dart';
 import 'dart:async';
 import 'package:app_links/app_links.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../services/navigation_controller.dart';
 import '../services/locale_provider.dart';
@@ -19,6 +19,7 @@ import '../mobile/navigation/app_sidebar.dart';
 import '../widgets/featured_server_hero.dart';
 import '../util/logger.dart';
 import '../util/partners_servers.dart';
+import '../util/deep_link.dart';
 import '../services/partners_servers_service.dart';
 import '../l10n/app_localizations.dart';
 import '../services/user_service.dart';
@@ -150,7 +151,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           _lastSignedInUid = user.uid;
           unawaited(PushNotificationService.onUserSignedIn());
         }
-        unawaited(ServerTrackerService.instance.start());
+        unawaited(ServerTrackerService.instance.start(userId: user.uid));
         unawaited(SubscriptionService.instance.init(user.uid));
         _warmLikelyScreens();
       } else {
@@ -246,7 +247,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       username = uri.queryParameters['name'];
     }
     if (username != null && username.isNotEmpty) {
-      _openPublicProfile(username, invite: invite);
+      if (isValidDeepLinkUsername(username)) {
+        _openPublicProfile(username, invite: invite);
+      }
       return;
     }
 
@@ -390,6 +393,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   void _handleNotificationTap(RemoteMessage message) {
     _openedFromNotification = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      _routeNotification(message);
+    });
+  }
+
+  void _routeNotification(RemoteMessage message) {
     final type = message.data['type'] as String? ?? 'unknown';
     final targetId = message.data['targetId'] ?? message.data['id'];
     switch (type) {
@@ -480,7 +491,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void _openManageServers() => _goTo(_pageManageServers);
 
   void _openResourcePack() {
-    if (AuthService.currentUser == null) {
+    if (AuthService.currentUser == null ||
+        (_profileKey.currentState?.isNotRegistered ?? false)) {
       _loginFromRp = true;
       _goTo(_pageProfile);
     } else {
@@ -692,6 +704,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     RelayService.selection.removeListener(_onRelayServiceChanged);
     SocialBadge.pendingRequests.removeListener(_onCustomizationChanged);
     PushNotificationService.onForegroundMessage = null;
+    PushNotificationService.detachTapHandler(_handleNotificationTap);
     _authSub?.cancel();
     _linkSub?.cancel();
     PresenceService.disconnect();
@@ -961,6 +974,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           onGoToLogin: () => _goTo(_pageProfile),
         ),
       ResourcePackScreen(
+        onNeedsRegistration: () {
+          _loginFromRp = true;
+          _goTo(_pageProfile);
+          _profileKey.currentState?.recheckAuth();
+        },
         onBack: () {
           _connectorKey.currentState?.reloadResourcePackUrl();
           _goTo(_pageConnector);

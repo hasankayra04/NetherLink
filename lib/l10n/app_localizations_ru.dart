@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get statusLabel => 'Статус';
-
-  @override
-  String get seeAll => 'Показать все';
 
   @override
   String get sectionHelp => 'Помощь';
@@ -912,9 +910,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Выживание с друзьями';
 
   @override
-  String get editionLabel => 'Издание';
-
-  @override
   String get nameLabel => 'Имя';
 
   @override
@@ -1456,18 +1451,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Последняя активность';
-
-  @override
-  String get activityPackSubmitted => 'Пак отправлен';
-
-  @override
-  String get activityPackApproved => 'Пак одобрен';
-
-  @override
-  String get activityPackRejected => 'Пак не одобрен';
-
-  @override
   String get timeJustNow => 'только что';
 
   @override
@@ -1483,11 +1466,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count дн. назад';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count мес. назад';
   }
 
   @override
@@ -1512,12 +1490,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Пак одобрен';
-
-  @override
-  String get notifPackRejected => 'Пак не одобрен';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor отправил вам запрос в друзья';
   }
@@ -1529,12 +1501,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Получен комментарий';
-
-  @override
-  String get notifPrefPackApproved => 'Пак одобрен';
-
-  @override
-  String get notifPrefPackRejected => 'Пак отклонён';
 
   @override
   String get notifPrefFriendRequest => 'Запрос в друзья';
@@ -2003,4 +1969,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Не получилось. Попробуй ещё раз.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Сначала завершите настройку аккаунта, затем загрузите пак.';
+
+  @override
+  String get friendInviteDialogTitle => 'Приглашение в друзья';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username приглашает тебя в друзья. Принять приглашение и стать друзьями прямо сейчас?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Принять';
+
+  @override
+  String get rpPackTooLarge =>
+      'Этот пакет слишком большой. Пакет ресурсов может весить не более 256 МБ (1 ГБ в распакованном виде).';
 }

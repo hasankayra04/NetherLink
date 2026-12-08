@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get statusLabel => 'Status';
-
-  @override
-  String get seeAll => 'Lihat semua';
 
   @override
   String get sectionHelp => 'Bantuan';
@@ -918,9 +916,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Server survival bersama teman';
 
   @override
-  String get editionLabel => 'Edisi';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1461,18 +1456,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Aktivitas terbaru';
-
-  @override
-  String get activityPackSubmitted => 'Pack dikirim';
-
-  @override
-  String get activityPackApproved => 'Pack disetujui';
-
-  @override
-  String get activityPackRejected => 'Pack tidak disetujui';
-
-  @override
   String get timeJustNow => 'baru saja';
 
   @override
@@ -1488,11 +1471,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count hari lalu';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count bln lalu';
   }
 
   @override
@@ -1517,12 +1495,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack disetujui';
-
-  @override
-  String get notifPackRejected => 'Pack tidak disetujui';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor mengirim permintaan pertemanan';
   }
@@ -1534,12 +1506,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Komentar diterima';
-
-  @override
-  String get notifPrefPackApproved => 'Pack disetujui';
-
-  @override
-  String get notifPrefPackRejected => 'Pack ditolak';
 
   @override
   String get notifPrefFriendRequest => 'Permintaan pertemanan';
@@ -2007,4 +1973,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Gagal mengirim. Coba lagi.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Selesaikan dulu pengaturan akunmu, lalu unggah pack-mu.';
+
+  @override
+  String get friendInviteDialogTitle => 'Undangan teman';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username mengundangmu untuk berteman. Terima undangan dan berteman sekarang?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Terima';
+
+  @override
+  String get rpPackTooLarge =>
+      'Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).';
 }

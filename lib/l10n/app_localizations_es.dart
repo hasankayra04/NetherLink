@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,9 +17,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statusLabel => 'Estado';
-
-  @override
-  String get seeAll => 'Ver todo';
 
   @override
   String get sectionHelp => 'Ayuda';
@@ -917,9 +915,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Servidor supervivencia con amigos';
 
   @override
-  String get editionLabel => 'Edición';
-
-  @override
   String get nameLabel => 'Nombre';
 
   @override
@@ -1462,18 +1457,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Actividad reciente';
-
-  @override
-  String get activityPackSubmitted => 'Pack enviado';
-
-  @override
-  String get activityPackApproved => 'Pack aprobado';
-
-  @override
-  String get activityPackRejected => 'Pack no aprobado';
-
-  @override
   String get timeJustNow => 'ahora mismo';
 
   @override
@@ -1489,11 +1472,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'hace $count días';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'hace $count meses';
   }
 
   @override
@@ -1518,12 +1496,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack aprobado';
-
-  @override
-  String get notifPackRejected => 'Pack no aprobado';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor te envió una solicitud de amistad';
   }
@@ -1535,12 +1507,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Comentario recibido';
-
-  @override
-  String get notifPrefPackApproved => 'Pack aprobado';
-
-  @override
-  String get notifPrefPackRejected => 'Pack rechazado';
 
   @override
   String get notifPrefFriendRequest => 'Solicitud de amistad';
@@ -2012,4 +1978,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commentsFailed => 'No se pudo publicar. Inténtalo de nuevo.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Primero termina de configurar tu cuenta y luego sube tu pack.';
+
+  @override
+  String get friendInviteDialogTitle => 'Invitación de amistad';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username te ha invitado a ser amigos. ¿Aceptar la invitación y ser amigos ahora?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Aceptar';
+
+  @override
+  String get rpPackTooLarge =>
+      'Este paquete es demasiado grande. Los paquetes de recursos pueden ocupar como máximo 256 MB (1 GB descomprimidos).';
 }
