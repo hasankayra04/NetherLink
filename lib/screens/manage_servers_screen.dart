@@ -53,8 +53,24 @@ class ManageServersScreenState extends State<ManageServersScreen> {
       final moved = _servers.removeAt(oldIndex);
       _servers.insert(newIndex, moved);
     });
-    await UserServersStorage.saveServers(_servers);
+    try {
+      await UserServersStorage.saveServers(_servers);
+    } catch (_) {
+      _showListSaveFailed();
+      await reload();
+      return;
+    }
     widget.onListChanged?.call();
+  }
+
+  void _showListSaveFailed() {
+    if (!mounted) return;
+    AppToast.show(
+      context,
+      message: AppLocalizations.of(context)!.serverListSaveFailed,
+      icon: Icons.error_outline_rounded,
+      color: AppTheme.error,
+    );
   }
 
   Future<void> _deleteServer(int index) async {
@@ -66,7 +82,12 @@ class ManageServersScreenState extends State<ManageServersScreen> {
           _ConfirmDeleteDialog(serverName: _servers[index].name, loc: loc),
     );
     if (confirmed == true) {
-      await UserServersStorage.removeServer(index);
+      try {
+        await UserServersStorage.removeServer(index);
+      } catch (_) {
+        _showListSaveFailed();
+        return;
+      }
       await reload();
       widget.onListChanged?.call();
     }
@@ -171,6 +192,7 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
   final TextEditingController _portCtrl = TextEditingController(text: '19132');
   final TextEditingController _descCtrl = TextEditingController();
   bool _loaded = false;
+  bool _saving = false;
 
   @override
   void initState() {
@@ -205,6 +227,8 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
   }
 
   Future<void> _save() async {
+    if (_saving) return;
+
     final loc = AppLocalizations.of(context)!;
     final name = _nameCtrl.text.trim();
     final address = _addressCtrl.text.trim();
@@ -236,13 +260,29 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
       description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
     );
 
-    if (widget.editingIndex == null) {
-      await UserServersStorage.addServer(server);
-    } else {
-      await UserServersStorage.updateServer(widget.editingIndex!, server);
+    setState(() => _saving = true);
+    try {
+      if (widget.editingIndex == null) {
+        await UserServersStorage.addServer(server);
+      } else {
+        await UserServersStorage.updateServer(widget.editingIndex!, server);
+      }
+    } catch (error) {
+      debugPrint('Failed to save server: $error');
+      if (mounted) {
+        AppToast.show(
+          context,
+          message: loc.serverSaveFailed,
+          icon: Icons.error_outline_rounded,
+          color: AppTheme.error,
+        );
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
 
-    widget.onSaved();
+    if (mounted) widget.onSaved();
   }
 
   @override
@@ -323,7 +363,7 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
                             label: loc.save,
                             size: DsButtonSize.large,
                             expand: true,
-                            onPressed: _save,
+                            onPressed: _saving ? null : _save,
                           ),
                         ],
                       ),

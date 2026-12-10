@@ -362,6 +362,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failedSave => 'فشل في الحفظ. حاول مرة أخرى.';
 
   @override
+  String get serverSaveFailed =>
+      'تعذر حفظ الخادم. تحقق من أذونات الملف أو المجلد وحاول مرة أخرى.';
+
+  @override
+  String get serverListSaveFailed =>
+      'تعذّر تحديث قائمة الخوادم. تحقّق من أذونات الملف أو المجلد وحاول مرة أخرى.';
+
+  @override
   String get serverRenamed => 'تمت إعادة تسمية الخادم';
 
   @override

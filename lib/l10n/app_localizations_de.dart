@@ -368,6 +368,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get failedSave => 'Speichern fehlgeschlagen. Erneut versuchen.';
 
   @override
+  String get serverSaveFailed =>
+      'Server konnte nicht gespeichert werden. Prüfen Sie die Datei- oder Ordnerberechtigungen und versuchen Sie es erneut.';
+
+  @override
+  String get serverListSaveFailed =>
+      'Deine Serverliste konnte nicht aktualisiert werden. Prüfe die Datei- oder Ordnerberechtigungen und versuche es erneut.';
+
+  @override
   String get serverRenamed => 'Server umbenannt';
 
   @override
