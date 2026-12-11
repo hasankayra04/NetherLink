@@ -2011,4 +2011,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).';
+
+  @override
+  String get serverListSponsored => 'Gesponsord';
+
+  @override
+  String get serverListTop => 'Topservers';
 }

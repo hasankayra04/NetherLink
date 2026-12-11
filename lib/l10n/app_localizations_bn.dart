@@ -2000,4 +2000,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।';
+
+  @override
+  String get serverListSponsored => 'স্পনসর করা';
+
+  @override
+  String get serverListTop => 'সেরা সার্ভার';
 }

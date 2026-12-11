@@ -2000,4 +2000,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).';
+
+  @override
+  String get serverListSponsored => 'Bersponsor';
+
+  @override
+  String get serverListTop => 'Server teratas';
 }

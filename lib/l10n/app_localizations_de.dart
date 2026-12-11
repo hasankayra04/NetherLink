@@ -2007,4 +2007,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB).';
+
+  @override
+  String get serverListSponsored => 'Gesponsert';
+
+  @override
+  String get serverListTop => 'Top-Server';
 }
